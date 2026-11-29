@@ -10,13 +10,54 @@ document.addEventListener('DOMContentLoaded', () => {
         console.log(`NAV DEBUG: Section ${idx}: id="${section.id}", class="${section.className}"`);
     });
 
+    // --- 1b. MOBILE SIDEBAR DRAWER ---
+    const appSidebar = document.getElementById('appSidebar');
+    const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+    const mobileNavToggle = document.getElementById('mobileNavToggle');
+
+    function setMobileDrawer(isOpen) {
+        if (!appSidebar) return;
+        const shouldOpen = isOpen && window.innerWidth <= 768;
+        appSidebar.classList.toggle('open', shouldOpen);
+        if (sidebarBackdrop) sidebarBackdrop.classList.toggle('active', shouldOpen);
+        if (mobileNavToggle) mobileNavToggle.setAttribute('aria-expanded', String(shouldOpen));
+    }
+
+    if (mobileNavToggle) {
+        mobileNavToggle.addEventListener('click', () => {
+            const isOpen = appSidebar && appSidebar.classList.contains('open');
+            setMobileDrawer(!isOpen);
+        });
+    }
+    if (sidebarBackdrop) {
+        sidebarBackdrop.addEventListener('click', () => setMobileDrawer(false));
+    }
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 768) {
+            setMobileDrawer(false);
+        }
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && appSidebar && appSidebar.classList.contains('open')) {
+            setMobileDrawer(false);
+            if (mobileNavToggle) mobileNavToggle.focus();
+        }
+    });
+
     navItems.forEach(item => {
         item.addEventListener('click', function() {
             console.log('Nav item clicked:', this.getAttribute('data-target'));
             
-            // A. Update visual menu yang aktif (highlight)
-            navItems.forEach(nav => nav.classList.remove('active'));
+            // A. Update visual menu yang aktif (highlight) & aria-current
+            navItems.forEach(nav => {
+                nav.classList.remove('active');
+                nav.removeAttribute('aria-current');
+            });
             this.classList.add('active');
+            this.setAttribute('aria-current', 'page');
+
+            // Tutup drawer mobile setelah memilih menu
+            setMobileDrawer(false);
 
             // B. Sembunyikan semua halaman
             viewSections.forEach(section => {
@@ -25,6 +66,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // C. Tampilkan halaman yang sesuai dengan data-target
             const targetId = this.getAttribute('data-target');
+            const mainContent = document.querySelector('.main-content');
+            if (mainContent) {
+                mainContent.classList.toggle('chatbot-active', targetId === 'chatbot-view');
+            }
             console.log('Target ID:', targetId);
             const targetSection = document.getElementById(targetId);
             console.log('Target Section:', targetSection);
@@ -54,28 +99,9 @@ document.addEventListener('DOMContentLoaded', () => {
         console.error('Error loading profile from session:', error);
     }
 
-    // --- 2. THEME TOGGLE (Dark/Light Mode) ---
-    const themeToggleBtn = document.getElementById('themeToggle');
-    const themeIcon = themeToggleBtn.querySelector('i');
-    
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme === 'light') {
-        document.body.setAttribute('data-theme', 'light');
-        themeIcon.classList.replace('fa-moon', 'fa-sun');
-    }
-
-    themeToggleBtn.addEventListener('click', () => {
-        const currentTheme = document.body.getAttribute('data-theme');
-        if (currentTheme === 'light') {
-            document.body.removeAttribute('data-theme');
-            themeIcon.classList.replace('fa-sun', 'fa-moon');
-            localStorage.setItem('theme', 'dark');
-        } else {
-            document.body.setAttribute('data-theme', 'light');
-            themeIcon.classList.replace('fa-moon', 'fa-sun');
-            localStorage.setItem('theme', 'light');
-        }
-    });
+    // --- 2. LIGHT-MODE-ONLY POLICY (Theme toggle dihapus sesuai MASTER.md) ---
+    document.body.removeAttribute('data-theme');
+    localStorage.removeItem('theme');
 
     // --- SESSION STORAGE HELPERS ---
     function saveToSession(key, data) {
@@ -300,12 +326,12 @@ document.addEventListener('DOMContentLoaded', () => {
                     target_calories: savedProfile.targetCalories,
                     ai_interpretation: savedProfile.aiInterpretation,
                     calorie_breakdown: {
-                        protein_kcal: savedProfile.calorieBreakdown?.proteinKcal || 0,
-                        carbs_kcal: savedProfile.calorieBreakdown?.carbsKcal || 0,
-                        fat_kcal: savedProfile.calorieBreakdown?.fatKcal || 0,
-                        protein_g: savedProfile.calorieBreakdown?.proteinG || 0,
-                        carbs_g: savedProfile.calorieBreakdown?.carbsG || 0,
-                        fat_g: savedProfile.calorieBreakdown?.fatG || 0
+                        protein_kcal: savedProfile.calorieBreakdown?.protein_kcal ?? savedProfile.calorieBreakdown?.proteinKcal ?? 0,
+                        carbs_kcal: savedProfile.calorieBreakdown?.carbs_kcal ?? savedProfile.calorieBreakdown?.carbsKcal ?? 0,
+                        fat_kcal: savedProfile.calorieBreakdown?.fat_kcal ?? savedProfile.calorieBreakdown?.fatKcal ?? 0,
+                        protein_g: savedProfile.calorieBreakdown?.protein_g ?? savedProfile.calorieBreakdown?.proteinG ?? 0,
+                        carbs_g: savedProfile.calorieBreakdown?.carbs_g ?? savedProfile.calorieBreakdown?.carbsG ?? 0,
+                        fat_g: savedProfile.calorieBreakdown?.fat_g ?? savedProfile.calorieBreakdown?.fatG ?? 0
                     }
                 };
                 renderAnalysisResult(analysisData);
@@ -341,14 +367,14 @@ document.addEventListener('DOMContentLoaded', () => {
             document.body.appendChild(toastContainer);
         }
 
-        // Create toast element
+        // Create toast element (solid WCAG AA backgrounds)
         const toast = document.createElement('div');
         const bgColor = {
-            'success': 'rgba(16, 185, 129, 0.9)',
-            'error': 'rgba(239, 68, 68, 0.9)',
-            'info': 'rgba(59, 130, 246, 0.9)',
-            'warning': 'rgba(245, 158, 11, 0.9)'
-        }[type] || 'rgba(59, 130, 246, 0.9)';
+            'success': '#15803D',
+            'error': '#B91C1C',
+            'info': '#0F766E',
+            'warning': '#B45309'
+        }[type] || '#0F766E';
 
         const icon = {
             'success': 'fa-check-circle',
@@ -578,15 +604,15 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Helper function to get color based on BMI category
+    // Helper function to get WCAG AA accessible color based on BMI category
     function getBMICategoryColor(category) {
         const colors = {
-            'Underweight': '#3b82f6',      // Blue
-            'Normal': '#10b981',           // Green
-            'Overweight': '#f59e0b',       // Amber
-            'Obese': '#ef4444'             // Red
+            'Underweight': '#1D4ED8',
+            'Normal': '#15803D',
+            'Overweight': '#B45309',
+            'Obese': '#B91C1C'
         };
-        return colors[category] || '#8a909d';
+        return colors[category] || '#475569';
     }
 
 // --- TASK 1.7.2: FORM SUBMISSION & VALIDATION ---
@@ -700,45 +726,44 @@ document.addEventListener('DOMContentLoaded', () => {
         if (data.weekly_schedule && Array.isArray(data.weekly_schedule)) {
             data.weekly_schedule.forEach((item, index) => {
                 const dayCard = document.createElement('div');
-                dayCard.className = 'card glass-accent';
-                dayCard.style.marginBottom = '15px';
+                dayCard.className = 'workout-day-card';
                 
                 const isRest = item.type === 'rest';
                 const sessionName = isRest ? 'Rest Day' : (item.session?.name || 'Workout');
                 
                 // Header Accordion
                 const headerHTML = `
-                    <div class="card-header" style="cursor: pointer; display: flex; justify-content: space-between; align-items: center;" onclick="toggleAccordion(this)">
+                    <div class="workout-accordion-header" onclick="toggleAccordion(this)">
                         <span><strong>${item.day}</strong>: ${sessionName}</span>
-                        <i class="fas fa-chevron-down" style="transition: transform 0.3s; transform: ${index === 0 && !isRest ? 'rotate(180deg)' : 'rotate(0deg)'};"></i>
+                        <i class="fas fa-chevron-down" aria-hidden="true" style="transition: transform 0.2s; transform: ${index === 0 && !isRest ? 'rotate(180deg)' : 'rotate(0deg)'};"></i>
                     </div>
                 `;
 
                 // Konten Accordion
-                let contentHTML = `<div class="workout-details" style="display: ${index === 0 && !isRest ? 'block' : 'none'}; padding-top: 15px;">`;
+                let contentHTML = `<div class="workout-details" style="display: ${index === 0 && !isRest ? 'block' : 'none'}; padding-top: 12px;">`;
 
                 if (!isRest && item.session && item.session.exercises) {
-                    contentHTML += '<ul style="list-style: none; padding: 0;">';
+                    contentHTML += '<ul class="workout-exercise-list">';
                     item.session.exercises.forEach(ex => {
                         contentHTML += `
-                            <li style="margin-bottom: 15px; padding: 15px;" class="glass-input">
-                                <div style="display: flex; justify-content: space-between; font-weight: bold; color: var(--primary-color);">
+                            <li class="workout-exercise-item">
+                                <div class="workout-exercise-header">
                                     <span>${ex.name}</span>
                                     <span>${ex.sets} sets x ${ex.reps}</span>
                                 </div>
-                                <div style="font-size: 0.85rem; margin-top: 8px; color: var(--text-main);">
-                                    <i class="fas fa-stopwatch text-primary"></i> Rest: ${ex.rest} | 
-                                    <i class="fas fa-lightbulb text-primary" style="margin-left: 10px;"></i> Tip: ${ex.coaching_tip}
+                                <div class="workout-exercise-meta">
+                                    <i class="fas fa-stopwatch text-primary" aria-hidden="true"></i> Rest: ${ex.rest} | 
+                                    <i class="fas fa-lightbulb text-primary" aria-hidden="true" style="margin-left: 8px;"></i> Tip: ${ex.coaching_tip}
                                 </div>
-                                <div style="font-size: 0.8rem; margin-top: 8px; color: var(--accent-green); font-style: italic;">
-                                    <i class="fas fa-exchange-alt"></i> Alternative: ${ex.alternative}
+                                <div class="workout-exercise-alt">
+                                    <i class="fas fa-exchange-alt" aria-hidden="true"></i> Alternative: ${ex.alternative}
                                 </div>
                             </li>
                         `;
                     });
                     contentHTML += '</ul>';
                 } else {
-                    contentHTML += '<p class="text-muted" style="margin: 0;"><i class="fas fa-bed"></i> Nikmati pemulihan Anda! Istirahat penting untuk perkembangan otot.</p>';
+                    contentHTML += '<p class="text-muted" style="margin: 0; font-size: 0.9rem;"><i class="fas fa-bed" aria-hidden="true"></i> Nikmati pemulihan Anda. Istirahat penting untuk perkembangan otot.</p>';
                 }
 
                 contentHTML += '</div>';
@@ -1009,11 +1034,11 @@ document.addEventListener('DOMContentLoaded', () => {
             const cPct = (summary.carbs_g / totalMacros) * 100;
             
             const macroDonut = document.getElementById('macroDonut');
-            // Protein (Blue), Carbs (Green), Fat (Amber)
+            // Protein (Info Blue), Carbs (Success Green), Fat (Warning Amber)
             macroDonut.style.background = `conic-gradient(
-                #3b82f6 0% ${pPct}%, 
-                #10b981 ${pPct}% ${pPct + cPct}%, 
-                #f59e0b ${pPct + cPct}% 100%
+                #2563EB 0% ${pPct}%, 
+                #16A34A ${pPct}% ${pPct + cPct}%, 
+                #D97706 ${pPct + cPct}% 100%
             )`;
         }
 
@@ -1031,25 +1056,25 @@ document.addEventListener('DOMContentLoaded', () => {
                 meal.foods.forEach(food => {
                     foodsHTML += `
                         <div class="meal-food-item">
-                            <div style="display: flex; justify-content: space-between; font-weight: 600;">
-                                <span>${food.name} <span style="color:var(--text-muted); font-size:0.85rem;">(${food.portion})</span></span>
-                                <span style="color:var(--primary-color);">${food.calories} Kcal</span>
+                            <div class="meal-food-header">
+                                <span>${food.name} <span class="meal-food-portion">(${food.portion})</span></span>
+                                <span class="meal-food-calories">${food.calories} Kcal</span>
                             </div>
-                            <div style="font-size: 0.8rem; margin-top: 5px; color: var(--text-muted);">
+                            <div class="meal-food-macros">
                                 P: ${food.protein_g}g | C: ${food.carbs_g}g | F: ${food.fat_g}g
                             </div>
-                            <div style="font-size: 0.8rem; margin-top: 5px; color: var(--accent-green); font-style: italic;">
-                                <i class="fas fa-exchange-alt"></i> Alt: ${food.alternative}
+                            <div class="meal-food-alt">
+                                <i class="fas fa-exchange-alt" aria-hidden="true"></i> Alt: ${food.alternative}
                             </div>
                         </div>
                     `;
                 });
 
                 const mealCard = `
-                    <div class="card glass">
-                        <div class="card-header" style="font-size: 1rem; color: var(--text-main); font-weight: bold; margin-bottom: 10px;">
+                    <div class="card">
+                        <div class="card-header" style="font-size: 1rem; color: var(--text-primary); font-weight: 600; margin-bottom: 12px;">
                             <span>${meal.meal_name}</span>
-                            <span style="color: var(--text-muted);"><i class="far fa-clock"></i> ${meal.time}</span>
+                            <span style="color: var(--text-muted); font-weight: 500;"><i class="far fa-clock" aria-hidden="true"></i> ${meal.time}</span>
                         </div>
                         ${foodsHTML}
                     </div>
@@ -1162,9 +1187,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Set dynamic AI Insight based on goal
             const insights = {
-                'weight_loss': '"Consistency in your caloric deficit is the key. You cannot out-train a bad diet!"',
-                'muscle_gain': '"Lift heavy, eat your protein, and prioritize recovery. Muscle is built while you rest."',
-                'maintenance': '"Balance is everything. Keep your activity steady and enjoy the healthy lifestyle!"'
+                'weight_loss': 'Consistency in your caloric deficit is key. Pair steady daily movement with high-protein meals.',
+                'muscle_gain': 'Prioritize progressive overload, hit your daily protein target, and protect your sleep for recovery.',
+                'maintenance': 'Keep your daily activity steady and maintain balanced macros to sustain your current composition.'
             };
             if(profile.fitnessGoal) {
                 document.getElementById('dashAiInsight').textContent = insights[profile.fitnessGoal] || insights['maintenance'];
@@ -1196,10 +1221,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const dashCalorieBar = document.getElementById('dashCalorieBar');
         
         if (dashCalorieText && dashCalorieBar) {
-            dashCalorieText.innerHTML = `${totalCal} <span style="font-size: 1rem; color: var(--text-muted)">/ ${Math.round(targetCal)} Kcal</span>`;
+            dashCalorieText.innerHTML = `${totalCal} <span style="font-size: 1rem; color: var(--text-muted); font-weight: 500">/ ${Math.round(targetCal)} Kcal</span>`;
             const percent = targetCal > 0 ? Math.min((totalCal / targetCal) * 100, 100) : 0;
             dashCalorieBar.style.width = `${percent}%`;
-            dashCalorieBar.style.background = percent >= 100 ? 'var(--danger-red)' : 'var(--primary-color)';
+            dashCalorieBar.style.background = percent >= 100 ? 'var(--color-danger-fill)' : 'var(--color-primary)';
         }
 
         const dashProteinText = document.getElementById('dashProteinText');
@@ -1223,25 +1248,25 @@ document.addEventListener('DOMContentLoaded', () => {
             let exercisesHTML = '';
             if (todayPlan.exercises && todayPlan.exercises.length > 0) {
                 exercisesHTML = todayPlan.exercises.slice(0, 3).map(ex => 
-                    `<div style="font-size: 0.85rem; padding: 8px; background: var(--glass-input); border-radius: 6px; margin-bottom: 5px;">
-                        <strong>${ex.name}</strong> • ${ex.sets} Sets
+                    `<div style="font-size: 0.875rem; padding: 8px 12px; background: var(--bg-surface-subtle); border: 1px solid var(--border-default); border-radius: var(--radius-sm); margin-bottom: 6px; color: var(--text-primary);">
+                        <strong>${ex.name}</strong> &middot; ${ex.sets} Sets
                     </div>`
                 ).join('');
                 // Tampilkan label + N more jika lebih dari 3 latihan
                 if (todayPlan.exercises.length > 3) {
-                    exercisesHTML += `<div style="font-size: 0.8rem; color: var(--text-muted); text-align: center; margin-top: 5px;">+ ${todayPlan.exercises.length - 3} more exercises</div>`;
+                    exercisesHTML += `<div style="font-size: 0.8rem; color: var(--text-muted); text-align: center; margin-top: 6px;">+ ${todayPlan.exercises.length - 3} more exercises</div>`;
                 }
             } else {
-                exercisesHTML = `<p class="text-muted" style="font-size: 0.85rem; text-align: center; margin-top: 10px;">Rest day. Fokus pada pemulihan Anda.</p>`;
+                exercisesHTML = `<p class="text-muted" style="font-size: 0.875rem; text-align: center; margin-top: 10px;">Rest day. Fokus pada pemulihan Anda.</p>`;
             }
 
             workoutContainer.innerHTML = `
-                <h4 style="color: var(--primary-color); margin-bottom: 5px;">${todayPlan.day || 'Day 1'}: ${todayPlan.type || 'Workout'}</h4>
-                <div style="margin-bottom: 15px; display: flex; flex-direction: column; gap: 5px;">
+                <h4 style="color: var(--color-primary); margin-bottom: 10px;">${todayPlan.day || 'Day 1'}: ${todayPlan.type || 'Workout'}</h4>
+                <div style="margin-bottom: 16px; display: flex; flex-direction: column; gap: 6px;">
                     ${exercisesHTML}
                 </div>
-                <button onclick="document.querySelector('[data-target=\\'progress-view\\']').click()" class="btn-primary glass-btn" style="width: 100%; padding: 8px;">
-                    <i class="fas fa-play"></i> Start Session
+                <button type="button" onclick="document.querySelector('[data-target=\\'progress-view\\']').click()" class="btn-primary btn-full">
+                    <i class="fas fa-play" aria-hidden="true"></i> Start Session
                 </button>
             `;
         }
