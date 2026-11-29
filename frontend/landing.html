@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DRAAFITNESS | Personal Fitness &amp; Nutrition Companion</title>
+    <link rel="icon" href="data:," />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="landing-body">
+    <header class="landing-nav">
+      <div class="landing-container landing-nav-inner">
+        <a href="landing.html" class="landing-brand">
+          <i class="fas fa-dumbbell" aria-hidden="true"></i>
+          <span>DRAAFITNESS</span>
+        </a>
+
+        <nav class="landing-links" aria-label="Landing Navigation">
+          <a
+            href="#problem"
+            class="landing-link lang"
+            data-en="Problems"
+            data-id="Masalah"
+            >Problems</a
+          >
+          <a
+            href="#solution"
+            class="landing-link lang"
+            data-en="Solutions"
+            data-id="Solusi"
+            >Solutions</a
+          >
+          <a
+            href="#how-it-works"
+            class="landing-link lang"
+            data-en="How It Works"
+            data-id="Cara Kerja"
+            >How It Works</a
+          >
+        </nav>
+
+        <div class="landing-nav-actions">
+          <button
+            type="button"
+            id="landingLangToggle"
+            class="icon-btn glass-btn"
+            aria-label="Toggle Language (ID/EN)"
+          >
+            ID/EN
+          </button>
+          <a
+            href="index.html"
+            class="btn-primary landing-cta-link"
+          >
+            <span
+              class="lang"
+              data-en="Open App"
+              data-id="Buka Aplikasi"
+              >Open App</span
+            >
+            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="landing-hero">
+        <div class="landing-container landing-hero-grid">
+          <div>
+            <h1
+              class="landing-hero-title lang"
+              data-en="Structured training and nutrition plans, without guessing."
+              data-id="Rencana latihan dan nutrisi terukur, tanpa menebak-nebak."
+            >
+              Structured training and nutrition plans, without guessing.
+            </h1>
+            <p
+              class="landing-hero-subtitle lang"
+              data-en="DRAAFITNESS calculates your BMI, BMR, TDEE, and daily macro targets, generates weekly workouts and daily meal schedules tailored to your equipment and food preferences, and tracks every session in one place."
+              data-id="DRAAFITNESS menghitung BMI, BMR, TDEE, dan target makro harian Anda, menyusun jadwal latihan mingguan serta menu makan harian sesuai alat dan selera, lalu mencatat setiap sesi di satu tempat."
+            >
+              DRAAFITNESS calculates your BMI, BMR, TDEE, and daily macro
+              targets, generates weekly workouts and daily meal schedules
+              tailored to your equipment and food preferences, and tracks every
+              session in one place.
+            </p>
+            <div class="landing-hero-actions">
+              <a
+                href="index.html"
+                class="btn-primary landing-cta-link"
+              >
+                <i class="fas fa-calculator" aria-hidden="true"></i>
+                <span
+                  class="lang"
+                  data-en="Start Profile Analysis"
+                  data-id="Mulai Analisis Profil"
+                  >Start Profile Analysis</span
+                >
+              </a>
+              <a
+                href="#problem"
+                class="btn-secondary landing-cta-link"
+              >
+                <span
+                  class="lang"
+                  data-en="See Problems &amp; Solutions"
+                  data-id="Lihat Masalah &amp; Solusi"
+                  >See Problems &amp; Solutions</span
+                >
+              </a>
+            </div>
+          </div>
+
+          <aside
+            class="landing-preview-card"
+            aria-label="Sample Body Metrics Output"
+          >
+            <div class="landing-preview-header">
+              <span
+                class="landing-preview-title lang"
+                data-en="Sample Analysis Output"
+                data-id="Contoh Hasil Analisis"
+                >Sample Analysis Output</span
+              >
+              <span class="landing-preview-status">BMI 22.4 | Normal</span>
+            </div>
+
+            <div class="landing-preview-kpis">
+              <div class="landing-preview-kpi">
+                <div class="landing-preview-kpi-label">BMR</div>
+                <div class="landing-preview-kpi-val">1,718 kcal</div>
+              </div>
+              <div class="landing-preview-kpi">
+                <div class="landing-preview-kpi-label">TDEE</div>
+                <div class="landing-preview-kpi-val">2,663 kcal</div>
+              </div>
+              <div class="landing-preview-kpi">
+                <div
+                  class="landing-preview-kpi-label lang"
+                  data-en="Daily Target"
+                  data-id="Target Harian"
+                >
+                  Daily Target
+                </div>
+                <div class="landing-preview-kpi-val">2,163 kcal</div>
+              </div>
+              <div class="landing-preview-kpi">
+                <div
+                  class="landing-preview-kpi-label lang"
+                  data-en="Goal"
+                  data-id="Tujuan"
+                >
+                  Goal
+                </div>
+                <div
+                  class="landing-preview-kpi-val lang"
+                  data-en="Weight Loss"
+                  data-id="Turun Berat"
+                >
+                  Weight Loss
+                </div>
+              </div>
+            </div>
+
+            <div class="macro-mini-grid">
+              <div class="macro-mini-tile">
+                <div class="macro-mini-label macro-mini-label--protein">
+                  Protein
+                </div>
+                <div class="macro-mini-value">189g</div>
+              </div>
+              <div class="macro-mini-tile">
+                <div class="macro-mini-label macro-mini-label--carbs">
+                  Carbs
+                </div>
+                <div class="macro-mini-value">216g</div>
+              </div>
+              <div class="macro-mini-tile">
+                <div class="macro-mini-label macro-mini-label--fat">Fat</div>
+                <div class="macro-mini-value">60g</div>
+              </div>
+            </div>
+
+            <p
+              class="landing-preview-note lang"
+              data-en="Calculated using the Mifflin-St Jeor equation with a 1,200 kcal minimum safety floor."
+              data-id="Dihitung menggunakan rumus Mifflin-St Jeor dengan batas aman minimum 1.200 kcal per hari."
+            >
+              Calculated using the Mifflin-St Jeor equation with a 1,200 kcal
+              minimum safety floor.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <section id="problem" class="landing-section landing-section--surface">
+        <div class="landing-container">
+          <div class="landing-section-header">
+            <div
+              class="landing-section-kicker lang"
+              data-en="The Problem"
+              data-id="Masalah Umum"
+            >
+              The Problem
+            </div>
+            <h2
+              class="landing-section-title lang"
+              data-en="Why most fitness routines stall after the second week"
+              data-id="Mengapa banyak program latihan berhenti di minggu kedua"
+            >
+              Why most fitness routines stall after the second week
+            </h2>
+            <p
+              class="landing-section-desc lang"
+              data-en="Consistency fails when plans are built on guesswork instead of your actual body metrics, schedule, and available tools."
+              data-id="Konsistensi sering gagal karena rencana dibuat berdasarkan perkiraan, bukan kondisi tubuh, waktu, dan alat yang benar-benar Anda miliki."
+            >
+              Consistency fails when plans are built on guesswork instead of
+              your actual body metrics, schedule, and available tools.
+            </p>
+          </div>
+
+          <div class="landing-grid-2">
+            <article class="card">
+              <span class="landing-problem-tag">01</span>
+              <h3
+                class="landing-card-title lang"
+                data-en="Guessing calorie and macro targets"
+                data-id="Menebak target kalori dan makro"
+              >
+                Guessing calorie and macro targets
+              </h3>
+              <p
+                class="landing-card-body lang"
+                data-en="Cutting calories too aggressively causes fatigue and muscle loss, while eating without measuring protein, carbs, and fats stalls progress."
+                data-id="Mengurangi kalori secara ekstrem memicu kelelahan dan hilangnya massa otot, sementara makan tanpa takaran protein, karbohidrat, dan lemak membuat progres terhenti."
+              >
+                Cutting calories too aggressively causes fatigue and muscle
+                loss, while eating without measuring protein, carbs, and fats
+                stalls progress.
+              </p>
+            </article>
+
+            <article class="card">
+              <span class="landing-problem-tag">02</span>
+              <h3
+                class="landing-card-title lang"
+                data-en="Generic workout templates that do not fit"
+                data-id="Jadwal latihan umum yang tidak sesuai kondisi"
+              >
+                Generic workout templates that do not fit
+              </h3>
+              <p
+                class="landing-card-body lang"
+                data-en="A 6-day commercial gym routine is useless if you train at home with dumbbells for 45 minutes, three days a week."
+                data-id="Program gym 6 hari sulit dijalankan jika Anda berlatih di rumah hanya dengan dumbbell selama 45 menit, tiga kali seminggu."
+              >
+                A 6-day commercial gym routine is useless if you train at home
+                with dumbbells for 45 minutes, three days a week.
+              </p>
+            </article>
+
+            <article class="card">
+              <span class="landing-problem-tag">03</span>
+              <h3
+                class="landing-card-title lang"
+                data-en="Meal plans that ignore taste and allergies"
+                data-id="Menu diet yang mengabaikan selera dan alergi"
+              >
+                Meal plans that ignore taste and allergies
+              </h3>
+              <p
+                class="landing-card-body lang"
+                data-en="Rigid diet lists fail when they ignore local cuisine, dietary rules like Halal or Vegan, or food allergies you need to avoid."
+                data-id="Daftar menu kaku sulit diikuti jika tidak sesuai masakan sehari-hari, aturan diet seperti Halal atau Vegan, maupun alergi makanan Anda."
+              >
+                Rigid diet lists fail when they ignore local cuisine, dietary
+                rules like Halal or Vegan, or food allergies you need to avoid.
+              </p>
+            </article>
+
+            <article class="card">
+              <span class="landing-problem-tag">04</span>
+              <h3
+                class="landing-card-title lang"
+                data-en="No session tracking or injury caution"
+                data-id="Progres tidak tercatat dan minim peringatan cedera"
+              >
+                No session tracking or injury caution
+              </h3>
+              <p
+                class="landing-card-body lang"
+                data-en="Without logging sets, reps, weight volume, and daily hydration, it is hard to see improvement or spot risky pain early."
+                data-id="Tanpa mencatat set, repetisi, volume beban, dan hidrasi, perkembangan sulit dievaluasi dan keluhan nyeri berisiko terabaikan."
+              >
+                Without logging sets, reps, weight volume, and daily hydration,
+                it is hard to see improvement or spot risky pain early.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="solution" class="landing-section">
+        <div class="landing-container">
+          <div class="landing-section-header">
+            <div
+              class="landing-section-kicker lang"
+              data-en="The Solution"
+              data-id="Solusi DRAAFITNESS"
+            >
+              The Solution
+            </div>
+            <h2
+              class="landing-section-title lang"
+              data-en="Four connected tools built around your profile"
+              data-id="Empat alat terintegrasi yang menyesuaikan profil Anda"
+            >
+              Four connected tools built around your profile
+            </h2>
+            <p
+              class="landing-section-desc lang"
+              data-en="Every number calculated in your profile analysis flows directly into your workout, nutrition, session tracker, and AI Coach context."
+              data-id="Setiap angka dari analisis profil langsung terhubung ke rencana latihan, menu nutrisi, pencatat sesi, dan konteks AI Coach Anda."
+            >
+              Every number calculated in your profile analysis flows directly
+              into your workout, nutrition, session tracker, and AI Coach
+              context.
+            </p>
+          </div>
+
+          <div class="landing-grid-2">
+            <article class="card">
+              <span class="landing-solution-tag">BMI &amp; Macro Engine</span>
+              <h3
+                class="landing-card-title lang"
+                data-en="Accurate body &amp; calorie calculation"
+                data-id="Kalkulasi tubuh dan kalori otomatis"
+              >
+                Accurate body &amp; calorie calculation
+              </h3>
+              <p
+                class="landing-card-body lang"
+                data-en="Computes BMI, BMR (Mifflin-St Jeor), TDEE across five activity levels, safe target calories, and gram breakdowns for protein, carbs, and fats with clear AI interpretation."
+                data-id="Menghitung BMI, BMR (Mifflin-St Jeor), TDEE berdasarkan lima tingkat aktivitas, target kalori aman, serta pembagian gram protein, karbohidrat, dan lemak beserta interpretasi AI."
+              >
+                Computes BMI, BMR (Mifflin-St Jeor), TDEE across five activity
+                levels, safe target calories, and gram breakdowns for protein,
+                carbs, and fats with clear AI interpretation.
+              </p>
+            </article>
+
+            <article class="card">
+              <span class="landing-solution-tag">Workout Planner</span>
+              <h3
+                class="landing-card-title lang"
+                data-en="Equipment-aware weekly schedules"
+                data-id="Jadwal mingguan sesuai lokasi dan alat"
+              >
+                Equipment-aware weekly schedules
+              </h3>
+              <p
+                class="landing-card-body lang"
+                data-en="Builds weekly plans for gym, home, or outdoor settings based on your experience level, days per week, duration, and equipment, complete with exercise alternatives and safety notes."
+                data-id="Menyusun program mingguan untuk gym, rumah, atau luar ruangan sesuai tingkat pengalaman, frekuensi hari, durasi sesi, dan alat yang tersedia, lengkap dengan gerakan alternatif."
+              >
+                Builds weekly plans for gym, home, or outdoor settings based on
+                your experience level, days per week, duration, and equipment,
+                complete with exercise alternatives and safety notes.
+              </p>
+            </article>
+
+            <article class="card">
+              <span class="landing-solution-tag">Nutrition Planner</span>
+              <h3
+                class="landing-card-title lang"
+                data-en="Personalized daily meals with macro breakdown"
+                data-id="Menu makan harian sesuai selera dan alergi"
+              >
+                Personalized daily meals with macro breakdown
+              </h3>
+              <p
+                class="landing-card-body lang"
+                data-en="Creates daily meal schedules matched to your calorie goal, diet preference (Standard, Halal, Vegan, Vegetarian, Keto, Paleo), cuisine style, and allergy filters."
+                data-id="Membuat jadwal makan harian sesuai target kalori, preferensi diet (Standard, Halal, Vegan, Vegetarian, Keto, Paleo), jenis masakan, dan filter alergi."
+              >
+                Creates daily meal schedules matched to your calorie goal, diet
+                preference (Standard, Halal, Vegan, Vegetarian, Keto, Paleo),
+                cuisine style, and allergy filters.
+              </p>
+            </article>
+
+            <article class="card">
+              <span class="landing-solution-tag"
+                >Session Tracker &amp; AI Coach</span
+              >
+              <h3
+                class="landing-card-title lang"
+                data-en="Live logging, session reports, and safe coaching"
+                data-id="Pencatatan sesi aktif, laporan, dan AI Coach aman"
+              >
+                Live logging, session reports, and safe coaching
+              </h3>
+              <p
+                class="landing-card-body lang"
+                data-en="Log sets, reps, weight volume, food calories, and water intake during workouts, generate end-of-session reports, and chat with Friendly, Military, or Scientific AI coaches equipped with injury keyword detection."
+                data-id="Catat set, repetisi, volume beban, kalori makanan, dan asupan air saat latihan, buat laporan evaluasi sesi, serta diskusi dengan AI Coach (Friendly, Military, Scientific) yang dilengkapi deteksi kata kunci cedera."
+              >
+                Log sets, reps, weight volume, food calories, and water intake
+                during workouts, generate end-of-session reports, and chat with
+                Friendly, Military, or Scientific AI coaches equipped with
+                injury keyword detection.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="how-it-works"
+        class="landing-section landing-section--surface"
+      >
+        <div class="landing-container">
+          <div class="landing-section-header">
+            <div
+              class="landing-section-kicker lang"
+              data-en="Workflow"
+              data-id="Alur Penggunaan"
+            >
+              Workflow
+            </div>
+            <h2
+              class="landing-section-title lang"
+              data-en="Three steps from profile setup to session review"
+              data-id="Tiga langkah dari profil tubuh hingga evaluasi sesi"
+            >
+              Three steps from profile setup to session review
+            </h2>
+          </div>
+
+          <div class="landing-steps-grid">
+            <article class="card">
+              <div class="landing-step-num">01</div>
+              <h3
+                class="landing-card-title lang"
+                data-en="Analyze your profile"
+                data-id="Analisis profil Anda"
+              >
+                Analyze your profile
+              </h3>
+              <p
+                class="landing-card-body lang"
+                data-en="Enter height, weight, age, gender, activity level, and goal to get your BMI, TDEE, and daily macro targets."
+                data-id="Masukkan tinggi, berat, usia, jenis kelamin, aktivitas, dan tujuan untuk mendapatkan BMI, TDEE, dan target makro harian."
+              >
+                Enter height, weight, age, gender, activity level, and goal to
+                get your BMI, TDEE, and daily macro targets.
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="landing-step-num">02</div>
+              <h3
+                class="landing-card-title lang"
+                data-en="Generate workout &amp; meal plans"
+                data-id="Susun jadwal latihan &amp; makan"
+              >
+                Generate workout &amp; meal plans
+              </h3>
+              <p
+                class="landing-card-body lang"
+                data-en="Use your synced target calories and equipment list to build a weekly training schedule and daily meal plan."
+                data-id="Gunakan target kalori dan daftar alat Anda untuk menghasilkan jadwal latihan mingguan serta rencana makan harian."
+              >
+                Use your synced target calories and equipment list to build a
+                weekly training schedule and daily meal plan.
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="landing-step-num">03</div>
+              <h3
+                class="landing-card-title lang"
+                data-en="Track &amp; refine with AI Coach"
+                data-id="Catat &amp; evaluasi bersama AI Coach"
+              >
+                Track &amp; refine with AI Coach
+              </h3>
+              <p
+                class="landing-card-body lang"
+                data-en="Record sets, calories, and water in real time, then review your session report and ask the AI Coach whenever you need adjustments."
+                data-id="Catat set latihan, kalori, dan air secara langsung, lalu tinjau laporan sesi dan konsultasikan penyesuaian dengan AI Coach."
+              >
+                Record sets, calories, and water in real time, then review your
+                session report and ask the AI Coach whenever you need
+                adjustments.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="landing-section">
+        <div class="landing-container">
+          <div class="landing-cta-box">
+            <div>
+              <h2
+                class="landing-section-title lang"
+                data-en="Ready to build your fitness plan?"
+                data-id="Siap menyusun rencana fitness Anda?"
+              >
+                Ready to build your fitness plan?
+              </h2>
+              <p
+                class="landing-section-desc lang"
+                data-en="No account sign-up required. Your session data stays locally in your browser."
+                data-id="Tanpa perlu registrasi akun. Data sesi tersimpan langsung di browser Anda."
+              >
+                No account sign-up required. Your session data stays locally in
+                your browser.
+              </p>
+            </div>
+            <a href="index.html" class="btn-primary landing-cta-link">
+              <span
+                class="lang"
+                data-en="Launch DRAAFITNESS"
+                data-id="Mulai Sekarang"
+                >Launch DRAAFITNESS</span
+              >
+              <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="landing-footer">
+      <div class="landing-container landing-footer-inner">
+        <span>DRAAFITNESS | Personal Fitness Companion</span>
+        <span
+          class="lang"
+          data-en="Built with Vanilla JS, Flask, and Generative AI."
+          data-id="Dibangun dengan Vanilla JS, Flask, dan Generative AI."
+          >Built with Vanilla JS, Flask, and Generative AI.</span
+        >
+      </div>
+    </footer>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const langBtn = document.getElementById("landingLangToggle");
+        let currentLang = "en";
+
+        if (langBtn) {
+          langBtn.addEventListener("click", () => {
+            currentLang = currentLang === "en" ? "id" : "en";
+            document.documentElement.lang = currentLang;
+            document.querySelectorAll(".lang").forEach((el) => {
+              const nextText = el.getAttribute("data-" + currentLang);
+              if (nextText) el.textContent = nextText;
+            });
+            langBtn.textContent = currentLang === "en" ? "ID/EN" : "EN/ID";
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
